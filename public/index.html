@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Calcweft</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./" class="brand"><span aria-hidden="true"></span>Calcweft</a>
+    <div class="actions">
+      <button type="button" id="new">New sheet</button>
+      <button type="button" id="sample">Load sample</button>
+      <button type="button" id="import">Import</button>
+      <input hidden type="file" id="file" accept=".json,.csv,application/json,text/csv" aria-label="Workbook file">
+      <button type="button" id="export">Export JSON</button>
+      <button type="button" id="csv">Export CSV</button>
+    </div>
+  </header>
+  <main>
+    <div class="sheet-title"><h1 id="title"></h1><span>Single sheet</span></div>
+    <form id="edit" class="formula-bar">
+      <label for="formula">Formula or value <strong id="selected-address"></strong></label>
+      <textarea id="formula" rows="1" maxlength="512" spellcheck="false" autocomplete="off" placeholder="Enter a value or start a formula with ="></textarea>
+      <button type="submit" class="primary">Apply</button>
+    </form>
+    <p id="status" role="status" class="status" hidden></p>
+    <div class="workspace">
+      <section class="sheet" aria-labelledby="sheet-heading">
+        <div class="pane-bar">
+          <h2 id="sheet-heading">Sheet</h2>
+          <form id="jump">
+            <label for="jump-id">Go to</label>
+            <input id="jump-id" type="text" maxlength="4" spellcheck="false" autocomplete="off" value="A1">
+            <button type="submit">Go</button>
+          </form>
+        </div>
+        <div id="viewport" class="table-wrap" tabindex="0" role="region" aria-label="Scrollable spreadsheet"></div>
+        <div class="navigation">
+          <span id="range"></span>
+          <div class="steps">
+            <button type="button" id="left" aria-label="Previous columns">← Cols</button>
+            <button type="button" id="right" aria-label="Next columns">Cols →</button>
+            <button type="button" id="up" aria-label="Previous rows">↑ Rows</button>
+            <button type="button" id="down" aria-label="Next rows">Rows ↓</button>
+          </div>
+        </div>
+      </section>
+      <aside class="inspector" aria-labelledby="inspect-heading">
+        <div class="pane-bar"><h2 id="inspect-heading">Inspect cell</h2><span id="inspect-address" class="address"></span></div>
+        <div id="details"></div>
+      </aside>
+      <section class="changes" aria-labelledby="change-heading">
+        <div class="pane-bar"><h2 id="change-heading">Last recalculation</h2><span id="change-count"></span></div>
+        <div id="report"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
