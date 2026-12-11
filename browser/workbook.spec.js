@@ -98,7 +98,10 @@ test('imports workbook files, fixes a cycle with the keyboard, and stays usable 
   await page.getByRole('button', { name: 'Load sample' }).click();
   await edit(page, 'B11', 'C9');
   await expect(cell(page, 'C11')).toHaveText('49');
+  await cell(page, 'C11').click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  const report = page.getByRole('region', { name: 'Scrollable recalculation report' });
+  expect(await report.evaluate(element => element.scrollWidth)).toBe(await report.evaluate(element => element.clientWidth));
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(results.violations).toEqual([]);
   await page.screenshot({ path: info.outputPath('recalculation-mobile.png'), fullPage: true });

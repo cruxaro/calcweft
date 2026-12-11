@@ -61,7 +61,6 @@ button.primary:hover:not(:disabled) { background: #1f3e77; }
 main { max-width: 1560px; padding: clamp(.8rem, 3vw, 2.4rem) clamp(.85rem, 3vw, 3rem) 3rem; margin-inline: auto; }
 .sheet-title { display: flex; align-items: baseline; gap: .85rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .sheet-title h1 { margin: 0; font-size: clamp(1.55rem, 3.6vw, 2.5rem); letter-spacing: -.055em; line-height: 1.12; overflow-wrap: anywhere; }
-.sheet-title > span { color: var(--quiet); font: .79rem var(--mono); }
 
 .formula-bar {
   background: var(--white);
@@ -135,4 +134,9 @@ h3 { margin: 0; font-size: .86rem; }
   .formula-bar { grid-template-columns: minmax(0, 1fr) auto; }
   .formula-bar label { grid-column: 1 / -1; }
   .navigation { align-items: flex-start; flex-direction: column; }
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .evaluation { min-width: 0; table-layout: fixed; }
+  .evaluation td, .evaluation th { padding-inline: .43rem; }
+  .evaluation thead th:first-child { width: 3.5rem; }
+  .evaluation thead th:nth-child(2), .evaluation thead th:nth-child(3) { width: 19%; }
 }
