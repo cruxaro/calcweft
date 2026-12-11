@@ -131,7 +131,7 @@ function renderReport() {
     return;
   }
   const header = element('thead', {}, element('tr', {},
-    ['Cell', 'Previous value', 'New value', 'Cause and dependency changes'].map(text => element('th', { scope: 'col' }, text))));
+    ['Cell', 'Before', 'After', 'Cause and dependency changes'].map(text => element('th', { scope: 'col' }, text))));
   const body = element('tbody', {}, last.evaluated.map(item => {
     const cause = item.cell === last.edited ? 'Formula edited' :
       item.causes.length ? 'Invalidated through ' + item.causes.join(', ') : 'Needed during recalculation';
