@@ -16,6 +16,10 @@ The sheet supports 26 columns, 128 rows, and up to 768 populated cells. Cell inp
 
 Compare incremental results to a separate evaluator that calculates every cell directly from the input map. Exercise dynamic targets, blank precedents, lazy branches, range dependencies, errors, and cycles that an edit repairs. Use browser tests to walk edits, import and export real files, and inspect the rendered sheet at desktop and narrow widths. The sheet and recalculation report are browser-local.
 
+## Local data and input boundaries
+
+The server reads a fixed set of static assets at startup and listens on loopback. It provides no upload endpoint. The browser validates files before changing the active workbook, renders cell text as text, and stores one versioned workbook on its own origin. Formulas have no filesystem or network functions. The parser bounds token count and nesting, and evaluation bounds dependency reads and computed text size.
+
 ## Sources
 
 - [Microsoft Excel recalculation](https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation) describes dependency trees and dirty propagation.

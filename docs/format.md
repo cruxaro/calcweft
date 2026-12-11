@@ -7,7 +7,7 @@ Cells accept up to 512 characters. Start a formula with `=`. Decimal and scienti
 | Syntax | Behavior |
 | --- | --- |
 | `A1`, `B2:C9` | Case-insensitive cell or rectangular range |
-| `+`, `-`, `*`, `/`, `^` | Arithmetic with parentheses and unary signs |
+| `+`, `-`, `*`, `/` | Arithmetic with parentheses and unary signs |
 | `&` | Concatenate scalar display values |
 | `=`, `<>`, `<`, `<=`, `>`, `>=` | Equality and comparison |
 | `SUM(...)`, `COUNT(...)` | Sum or count the numeric arguments and numeric cells in ranges |
@@ -15,7 +15,7 @@ Cells accept up to 512 characters. Start a formula with `=`. Decimal and scienti
 | `INDIRECT(address)` | Read the cell or range represented by a text result |
 | `"quoted text"` | Text literal. Double a quote to include it in the result |
 
-Ranges are valid where a function consumes them. A formula can read at most 256 addresses, counting repeated reads. Parse, invalid reference, value, division, cycle and limit errors are displayed in the sheet with details in **Inspect cell**. Errors propagate through the functions and operands that read them.
+Ranges are valid where a function consumes them. A formula can read at most 256 addresses, counting repeated reads. Computed text is limited to 2,048 characters. Parse, invalid reference, value, division, cycle and limit errors are displayed in the sheet with details in **Inspect cell**. Errors propagate through the functions and operands that read them.
 
 ## JSON version 1
 
