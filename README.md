@@ -21,6 +21,10 @@ Open [Calcweft on localhost](http://127.0.0.1:8077). The server listens on loopb
 
 The arrow keys traverse cells. Enter or F2 moves to the formula input. Enter applies the edit. Use **Go to** for an address beyond the visible region.
 
+![The Greenhouse allocation sheet after C11 changes from 39 to 49 and switches its precedent from B9 to C9](docs/screenshots/desktop.png)
+
+[View the same recalculation at 390 pixels](docs/screenshots/narrow.png).
+
 ## Formulas and files
 
 The sheet covers A1 through Z128, with up to 768 populated cells. It supports direct and dynamic cell and range references, arithmetic, comparisons, concatenation, and the SUM, COUNT, IF and INDIRECT functions. This is a deliberately bounded formula language. The [format reference](docs/format.md) documents its syntax, errors and import boundaries. The [design notes](docs/design.md) explain evaluation and dependency tracking.
@@ -36,6 +40,6 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Node tests compare cached results with an uncached recalculation oracle. The Chromium suite exercises workbook edits, dependencies, file exchange and persistence, and runs a WCAG accessibility scan at 390 pixels.
+Development checks use Playwright (Apache-2.0) and axe-core (MPL-2.0). Node tests compare cached results with an uncached recalculation oracle. The Chromium suite exercises workbook edits, dependencies, file exchange and persistence, and runs a WCAG accessibility scan at 390 pixels.
 
-[MIT License](LICENSE)
+[MIT License](LICENSE) · [Changelog](CHANGELOG.md)
