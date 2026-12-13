@@ -8,6 +8,7 @@ const width = 8;
 const height = 14;
 const storageKey = 'calcweft-sheet-v1';
 const $ = id => document.getElementById(id);
+let savedWorkbook = null;
 let workbook = restore();
 let active = 'A1';
 let top = 0, left = 0;
@@ -15,17 +16,28 @@ let last = null;
 
 function restore() {
   try {
-    const saved = localStorage.getItem(storageKey);
-    if (saved && saved.length <= maxBytes) return new Workbook(JSON.parse(saved));
+    savedWorkbook = localStorage.getItem(storageKey);
+    if (savedWorkbook && savedWorkbook.length <= maxBytes) return new Workbook(JSON.parse(savedWorkbook));
   } catch {
     // The sample remains available if there is no readable saved workbook.
   }
   return new Workbook(sample);
 }
 
-function remember() {
-  try { localStorage.setItem(storageKey, JSON.stringify(workbook.document())); }
-  catch { announce('Browser storage is unavailable. Export JSON to save the sheet.', true); }
+async function remember() {
+  const snapshot = JSON.stringify(workbook.document());
+  function save() {
+    if (localStorage.getItem(storageKey) !== savedWorkbook) {
+      announce('Another tab saved this workbook. Export JSON before reloading to keep your changes.', true);
+      return;
+    }
+    localStorage.setItem(storageKey, snapshot);
+    savedWorkbook = snapshot;
+  }
+  try {
+    if (navigator.locks) await navigator.locks.request(storageKey, save);
+    else save();
+  } catch { announce('Browser storage is unavailable. Export JSON to save the sheet.', true); }
 }
 
 function announce(message, error = false) {

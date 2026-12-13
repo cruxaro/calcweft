@@ -106,3 +106,22 @@ test('imports workbook files, fixes a cycle with the keyboard, and stays usable 
   expect(results.violations).toEqual([]);
   await page.screenshot({ path: info.outputPath('recalculation-mobile.png'), fullPage: true });
 });
+
+test('a stale tab keeps its edits available for export without replacing the saved workbook', async ({ page, context }) => {
+  await page.goto('/');
+  const newerTab = await context.newPage();
+  await newerTab.goto(page.url());
+  await edit(newerTab, 'B4', '99');
+  await expect.poll(() => newerTab.evaluate(() => localStorage.getItem('calcweft-sheet-v1'))).toContain('["B4","99"]');
+  await edit(page, 'B4', '73');
+
+  await expect(cell(page, 'B4')).toHaveText('73');
+  await expect(page.getByRole('status')).toContainText('Another tab saved this workbook');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export JSON' }).click();
+  const copy = JSON.parse(await readFile(await (await download).path(), 'utf8'));
+  expect(copy.cells).toContainEqual(['B4', '73']);
+
+  await newerTab.reload();
+  await expect(cell(newerTab, 'B4')).toHaveText('99');
+});
